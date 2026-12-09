@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>私人秘书 · 日历时钟任务工作台</title>
+  <link rel="icon" type="image/jpeg" href="assets/app-icon.jpg">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="layout.css">
+  <link rel="stylesheet" href="timeline.css">
+  <link rel="stylesheet" href="overlays.css">
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- 左侧清爽导航栏 -->
+    <aside class="sidebar" aria-label="导航与迷你月历">
+      <div class="brand-bar" data-drag-zone="true">
+        <div class="brand-identity">
+          <div class="brand-icon-wrap">
+            <img src="assets/app-icon.jpg" alt="私人秘书图标" class="brand-icon-img">
+          </div>
+          <div class="brand-text-col">
+            <span class="brand-name">私人秘书</span>
+            <span class="brand-sync-sub" id="syncStatusWrap"><span class="sync-dot" id="syncDot"></span><span id="syncStatusText">知行已同步</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-scroll">
+        <nav class="nav-group" aria-label="智能视图">
+          <div class="nav-group-title">日程视图</div>
+          <ul class="nav-list" id="smartViewList">
+            <li class="hidden" id="overdueNavRow">
+              <button type="button" class="nav-item nav-overdue" data-smart="overdue">
+                <span class="nav-item-left">
+                  <svg class="icon nav-icon icon-high" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line>
+                  </svg>
+                  <span class="nav-label">逾期未完</span>
+                </span>
+                <span class="nav-count nav-count-danger tabular-nums" data-smart-count="overdue"></span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="nav-item active" data-smart="today">
+                <span class="nav-item-left">
+                  <svg class="icon nav-icon icon-today" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                    <circle cx="12" cy="15.5" r="1.5" fill="currentColor" stroke="none"></circle>
+                  </svg>
+                  <span class="nav-label">今日</span>
+                </span>
+                <span class="nav-count tabular-nums" data-smart-count="today"></span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="nav-item" data-smart="tomorrow">
+                <span class="nav-item-left">
+                  <svg class="icon nav-icon icon-tomorrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <path d="M12 2v2"></path><path d="M12 20v2"></path>
+                    <path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path>
+                    <path d="M2 12h2"></path><path d="M20 12h2"></path>
+                  </svg>
+                  <span class="nav-label">明日</span>
+                </span>
+                <span class="nav-count tabular-nums" data-smart-count="tomorrow"></span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="nav-item" data-smart="after">
+                <span class="nav-item-left">
+                  <svg class="icon nav-icon icon-after" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+                    <path d="M8 14h8"></path><path d="M8 18h5"></path><line x1="3" y1="10" x2="21" y2="10"></line>
+                  </svg>
+                  <span class="nav-label">后天</span>
+                </span>
+                <span class="nav-count tabular-nums" data-smart-count="after"></span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="nav-item" data-smart="active">
+                <span class="nav-item-left">
+                  <svg class="icon nav-icon icon-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                  </svg>
+                  <span class="nav-label">正在进行</span>
+                </span>
+                <span class="nav-count tabular-nums" data-smart-count="active"></span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="nav-item" data-smart="high">
+                <span class="nav-item-left">
+                  <svg class="icon nav-icon icon-high" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+                    <line x1="4" y1="22" x2="4" y2="15"></line>
+                  </svg>
+                  <span class="nav-label">紧急重要</span>
+                </span>
+                <span class="nav-count tabular-nums" data-smart-count="high"></span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="nav-item" data-smart="done">
+                <span class="nav-item-left">
+                  <svg class="icon nav-icon icon-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                  </svg>
+                  <span class="nav-label">已完成</span>
+                </span>
+                <span class="nav-count tabular-nums" data-smart-count="done"></span>
+              </button>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="sidebar-divider"></div>
+
+        <nav class="nav-group" aria-label="项目与分类">
+          <div class="nav-group-title">项目 / 分类</div>
+          <ul class="nav-list" id="categoryList"></ul>
+        </nav>
+      </div>
+
+      <!-- 底部精巧迷你月历 -->
+      <section class="mini-calendar" aria-label="迷你月历">
+        <div class="cal-head">
+          <span class="cal-month-label tabular-nums" id="calendarMonthLabel">2026年 12月</span>
+          <div class="cal-controls">
+            <button type="button" class="cal-today-btn" id="calTodayBtn">今天</button>
+            <button type="button" class="cal-arrow-btn" id="calPrevBtn" title="上个月" aria-label="上个月">
+              <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+            <button type="button" class="cal-arrow-btn" id="calNextBtn" title="下个月" aria-label="下个月">
+              <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="cal-weekdays" aria-hidden="true">
+          <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
+        </div>
+        <div class="cal-grid tabular-nums" id="calendarGrid" role="grid"></div>
+      </section>
+    </aside>
+
+    <!-- 右侧主工作区 -->
+    <main class="workspace">
+      <header class="hero-banner" data-drag-zone="true">
+        <div class="hero-main-row">
+          <div class="hero-clock-block">
+            <div class="hero-time tabular-nums">
+              <span class="hero-hm" id="clockHM">00:00</span><span class="hero-sec" id="clockSec">:00</span>
+            </div>
+            <div class="hero-date-meta">
+              <span class="hero-date-line" id="clockDateLine">2026年12月7日 · 星期一</span>
+              <span class="hero-dot">·</span>
+              <span class="hero-greeting" id="clockGreeting">早上好</span>
+            </div>
+          </div>
+
+          <div class="hero-next-pill hidden" id="heroNextPill" title="今日下一待办节点"></div>
+
+          <div class="hero-progress-block">
+            <div class="progress-head">
+              <span class="progress-label" id="statsTitle">今日完成度</span>
+              <span class="progress-stats tabular-nums">
+                <strong id="statsPercent">0%</strong>
+                <span class="progress-fraction" id="statsDetail">0 / 0 项</span>
+              </span>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="statsBarFill"></div>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <button type="button" class="win-ctrl-btn" id="pinWindowBtn" title="置顶窗口（保持在最前）">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 17v5"></path><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"></path>
+              </svg>
+            </button>
+
+            <button type="button" class="win-ctrl-btn" id="enterFullscreenBtn" title="全屏专注时钟 (F)">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline>
+                <line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line>
+              </svg>
+            </button>
+
+            <button type="button" class="win-ctrl-btn" id="openSettingsBtn" title="偏好设置（主题 / 提醒音 / 工作时间）">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"></path>
+              </svg>
+            </button>
+
+            <button type="button" class="win-ctrl-btn" id="hideWindowBtn" title="隐藏到后台（双击 Ctrl 随时呼出）">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- 到点强提醒横条（平时隐藏，到点时滑出，支持队列防覆盖） -->
+        <div class="alert-strip hidden" id="alertStrip" role="alert">
+          <div class="alert-strip-left">
+            <span class="alert-badge" id="alertBadge">到点提醒</span>
+            <div class="alert-strip-texts">
+              <div class="alert-strip-title" id="alertTitle">任务名称</div>
+              <div class="alert-strip-sub" id="alertMeta">09:00 - 09:30</div>
+            </div>
+          </div>
+          <div class="alert-strip-actions">
+            <button type="button" class="alert-btn alert-btn-primary" id="alertPrimaryBtn">开始执行</button>
+            <button type="button" class="alert-btn alert-btn-snooze" id="alertSnoozeBtn">延 10 分钟</button>
+            <button type="button" class="alert-btn alert-btn-done" id="alertDoneBtn">标记完成</button>
+            <button type="button" class="alert-btn alert-btn-close" id="alertCloseBtn" title="稍后处理">×</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- 主工作区内容容器 -->
+      <div class="workspace-body" id="workspaceBody">
+        <div class="view-title-bar">
+          <div class="view-title-left">
+            <h1 class="selected-date-title tabular-nums" id="selectedDateTitle">12月7日</h1>
+            <span class="selected-weekday" id="selectedWeekday">星期一</span>
+            <span class="relative-badge" id="relativeBadge">今天</span>
+            <span class="active-filter-chip hidden" id="activeFilterChip"></span>
+          </div>
+
+          <div class="view-title-right">
+            <button type="button" class="btn-move-all-today hidden" id="moveAllOverdueBtn" title="把所有逾期未完任务一键顺延到今天">全部移到今天</button>
+
+            <button type="button" class="btn-toggle-composer hidden" id="toggleComposerBtn" title="展开 / 收起新建任务输入框 (N)">
+              <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              <span>新建</span>
+            </button>
+
+            <!-- 清单视图 ↔ 24H 时间轴 一键切换 -->
+            <div class="view-mode-switch" role="tablist" aria-label="切换任务视图">
+              <button type="button" class="view-mode-btn active" data-view-mode="list" title="任务清单视图 (T)">
+                <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                  <line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line>
+                  <circle cx="4" cy="6" r="1" fill="currentColor"></circle><circle cx="4" cy="12" r="1" fill="currentColor"></circle><circle cx="4" cy="18" r="1" fill="currentColor"></circle>
+                </svg>
+                <span>清单视图</span>
+              </button>
+              <button type="button" class="view-mode-btn" data-view-mode="timeline" title="24H 智能折叠时间轴 (T)">
+                <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                  <rect x="3" y="4" width="18" height="5" rx="1.5"></rect>
+                  <rect x="3" y="12" width="11" height="8" rx="1.5"></rect>
+                  <rect x="16" y="12" width="5" height="8" rx="1.5"></rect>
+                </svg>
+                <span>24H 时间轴</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 快速添加条（支持起止时间，不填默认 30 分钟，回车秒建并同步知行） -->
+        <form class="quick-add-bar" id="taskComposer">
+          <span class="quick-add-plus" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+          </span>
+
+          <input
+            type="text"
+            id="taskTitleInput"
+            class="quick-add-input"
+            placeholder="添加任务到日程与知行（双击任务可修改详情）..."
+            maxlength="200"
+            autocomplete="off"
+          >
+
+          <div class="quick-add-tools">
+            <div class="popover-anchor">
+              <button type="button" class="tool-pill priority-btn priority-medium" id="priorityTriggerBtn" title="设置优先级">
+                <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+                  <line x1="4" y1="22" x2="4" y2="15"></line>
+                </svg>
+                <span id="priorityTriggerLabel">重要</span>
+              </button>
+              <div class="popover-menu hidden" id="priorityMenu" role="menu">
+                <button type="button" class="popover-opt" data-priority="high" role="menuitem">
+                  <svg class="icon-xs flag-high" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><line x1="4" y1="22" x2="4" y2="15"></line></svg>
+                  <span>紧急重要</span>
+                </button>
+                <button type="button" class="popover-opt active" data-priority="medium" role="menuitem">
+                  <svg class="icon-xs flag-medium" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><line x1="4" y1="22" x2="4" y2="15"></line></svg>
+                  <span>重要推进</span>
+                </button>
+                <button type="button" class="popover-opt" data-priority="low" role="menuitem">
+                  <svg class="icon-xs flag-low" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><line x1="4" y1="22" x2="4" y2="15"></line></svg>
+                  <span>日常缓冲</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="popover-anchor">
+              <button type="button" class="tool-pill tag-btn" id="tagTriggerBtn" title="选择项目 / 分类">
+                <span class="tool-icon-slot" id="tagTriggerIcon"></span>
+                <span id="tagTriggerLabel">工作</span>
+              </button>
+              <div class="popover-menu hidden" id="tagMenu" role="menu"></div>
+            </div>
+
+            <div class="tool-pill time-range-pill" title="设置起止时间（不填结束默认 30 分钟）">
+              <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15.5 14"></polyline>
+              </svg>
+              <input type="time" id="taskTimeInput" class="time-input tabular-nums" aria-label="开始时间">
+              <span class="time-sep">-</span>
+              <input type="time" id="taskEndTimeInput" class="time-input tabular-nums" aria-label="结束时间">
+            </div>
+
+            <button type="submit" class="btn-send-task" id="addTaskBtn" title="添加任务 (Enter)" aria-label="添加任务">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline>
+              </svg>
+            </button>
+          </div>
+        </form>
+
+        <!-- 视图 1：任务清单 -->
+        <section class="task-scroll-area" id="taskScrollArea" aria-label="任务列表">
+          <div class="task-groups" id="taskGroups"></div>
+
+          <div class="empty-state hidden" id="emptyState">
+            <div class="empty-art-badge">
+              <img src="assets/empty-done.jpg" alt="暂无待办插画" class="empty-art-img">
+            </div>
+            <h3 class="empty-title" id="emptyTitle">今天还没有安排任务</h3>
+            <p class="empty-desc" id="emptyDesc">在上方输入框写下计划回车创建，或直接告诉私人秘书帮你排期</p>
+          </div>
+        </section>
+
+        <!-- 视图 2：24H 智能折叠无滚动条时间轴 -->
+        <section class="timeline-view-wrap hidden" id="timelineSection" aria-label="24H 时间轴">
+          <div class="tl-canvas" id="timelineCanvas"></div>
+        </section>
+      </div>
+    </main>
+    <div class="resize-handle" id="resizeHandle" title="拖动右下角等比例调整窗口大小"></div>
+  </div>
+
+  <!-- 全屏专注时钟（StandBy 沉浸态：左超大时钟 + 右私人秘书此刻雷达；Space 切换纯净桌钟） -->
+  <div class="immersive-shell" id="immersiveShell" aria-hidden="true">
+    <div class="imm-ambient-glow" aria-hidden="true"></div>
+
+    <div class="imm-hud-topbar" id="immTopbar" data-drag-zone="true">
+      <div class="imm-hud-brand">
+        <span class="imm-live-dot"></span>
+        <span>私人秘书 · 专注时钟</span>
+      </div>
+      <div class="imm-hud-controls">
+        <button type="button" class="imm-ctrl-btn" id="immPureToggleBtn" title="切换仪表盘 / 纯净桌钟 (Space)">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="16" rx="3"></rect>
+            <line x1="14" y1="4" x2="14" y2="20"></line>
+          </svg>
+          <span id="immPureToggleLabel">纯净桌钟</span>
+          <kbd class="imm-kbd">Space</kbd>
+        </button>
+
+        <button type="button" class="imm-ctrl-btn imm-icon-only" id="immThemeCycleBtn" title="切换主题（浅白 / 暗夜 / 暖纸）">
+          <svg class="icon-sm" id="immThemeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></svg>
+        </button>
+
+        <button type="button" class="imm-ctrl-btn" id="exitFullscreenBtn" title="退出全屏 (Esc)">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="4 14 10 14 10 20"></polyline><polyline points="20 10 14 10 14 4"></polyline>
+            <line x1="14" y1="10" x2="21" y2="3"></line><line x1="3" y1="21" x2="10" y2="14"></line>
+          </svg>
+          <span>退出</span>
+          <kbd class="imm-kbd">Esc</kbd>
+        </button>
+      </div>
+    </div>
+
+    <div class="imm-stage" id="immStage">
+      <!-- 左侧超大时钟区（纯净态下居中放大） -->
+      <section class="imm-clock-col" aria-label="实时大时钟">
+        <div class="imm-greeting-row">
+          <span class="imm-greeting-text" id="immGreeting">下午好</span>
+          <span class="imm-dot-sep">·</span>
+          <span class="imm-date-text tabular-nums" id="immDateLine">2026年12月7日 · 星期一</span>
+        </div>
+
+        <div class="imm-big-clock tabular-nums">
+          <span id="immHour">00</span><span class="imm-colon">:</span><span id="immMinute">00</span>
+          <span class="imm-sec-sup" id="immSecond">00</span>
+        </div>
+
+        <div class="imm-workday-bar" aria-label="今日工作时段进度">
+          <div class="imm-workday-labels tabular-nums">
+            <span id="immWorkStartLbl">08:30</span>
+            <span class="imm-workday-state" id="immWorkdayState">工作时段进行中</span>
+            <span id="immWorkEndLbl">18:00</span>
+          </div>
+          <div class="imm-workday-track">
+            <div class="imm-workday-fill" id="immWorkdayFill"></div>
+            <div class="imm-workday-dot" id="immWorkdayDot"></div>
+          </div>
+        </div>
+
+        <!-- 纯净态底部单行下一节点提示 -->
+        <div class="imm-pure-next hidden" id="immPureNextLine"></div>
+      </section>
+
+      <!-- 右侧私人秘书雷达（纯净态隐藏） -->
+      <section class="imm-radar-col" id="immRadarCol" aria-label="私人秘书此刻雷达">
+        <div class="imm-radar-card imm-card-now">
+          <div class="imm-card-head">
+            <span class="imm-card-kicker"><span class="imm-now-pulse"></span>NOW · 正在进行</span>
+            <span class="imm-card-count tabular-nums" id="immNowCount"></span>
+          </div>
+          <div class="imm-now-list" id="immNowList"></div>
+        </div>
+
+        <div class="imm-radar-card imm-card-next">
+          <div class="imm-card-head">
+            <span class="imm-card-kicker">NEXT · 下一节点</span>
+            <span class="imm-next-countdown tabular-nums" id="immNextCountdown"></span>
+          </div>
+          <div class="imm-next-body" id="immNextBody"></div>
+        </div>
+
+        <div class="imm-radar-card imm-card-summary">
+          <div class="imm-summary-row">
+            <span class="imm-card-kicker">TODAY · 今日进度</span>
+            <span class="imm-summary-nums tabular-nums" id="immSummaryNums">0/0 · 0%</span>
+          </div>
+          <div class="imm-summary-track">
+            <div class="imm-summary-fill" id="immSummaryFill"></div>
+          </div>
+          <div class="imm-missed-hint hidden" id="immMissedHint"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 全屏态底部到点强提醒条 -->
+    <div class="imm-alert-dock hidden" id="immAlertDock" role="alert">
+      <div class="alert-strip-left">
+        <span class="alert-badge" id="immAlertBadge">到点提醒</span>
+        <div class="alert-strip-texts">
+          <div class="alert-strip-title" id="immAlertTitle">任务名称</div>
+          <div class="alert-strip-sub" id="immAlertMeta">09:00 - 09:30</div>
+        </div>
+      </div>
+      <div class="alert-strip-actions">
+        <button type="button" class="alert-btn alert-btn-primary" id="immAlertPrimaryBtn">开始执行</button>
+        <button type="button" class="alert-btn alert-btn-snooze" id="immAlertSnoozeBtn">延 10 分钟</button>
+        <button type="button" class="alert-btn alert-btn-done" id="immAlertDoneBtn">标记完成</button>
+        <button type="button" class="alert-btn alert-btn-close" id="immAlertCloseBtn" title="稍后处理">×</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 偏好与默认视图设置弹窗 -->
+  <div class="modal-backdrop hidden" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 class="modal-title" id="settingsModalTitle">偏好与默认视图设置</h3>
+        <button type="button" class="icon-btn-subtle" id="closeSettingsBtn" aria-label="关闭设置">×</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="setting-row">
+          <div class="setting-info">
+            <div class="setting-name">启动时默认打开视图</div>
+            <div class="setting-desc">控制启动或重置时默认进入清单视图还是 24H 时间轴（平时按 T 可随时切换）</div>
+          </div>
+          <div class="seg-group" id="settingDefaultView">
+            <button type="button" class="seg-opt" data-val="remember">记住上次</button>
+            <button type="button" class="seg-opt" data-val="list">清单视图</button>
+            <button type="button" class="seg-opt" data-val="timeline">24H 时间轴</button>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <div class="setting-name">外观主题</div>
+            <div class="setting-desc">自动记忆并保存到 schedule.json</div>
+          </div>
+          <div class="seg-group" id="settingTheme">
+            <button type="button" class="seg-opt" data-val="light">浅白</button>
+            <button type="button" class="seg-opt" data-val="dark">暗夜</button>
+            <button type="button" class="seg-opt" data-val="warm">暖纸</button>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <div class="setting-name">到点提醒声音</div>
+            <div class="setting-desc">任务开始或结束到点时拉起窗口并播放柔和提示音</div>
+          </div>
+          <div class="setting-inline">
+            <button type="button" class="btn-test-alert" id="testAlertBtn">试听提醒</button>
+            <button type="button" class="switch-pill" id="settingVoiceSwitch" role="switch" aria-checked="true">
+              <span class="switch-knob"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <div class="setting-name">提示音选择</div>
+            <div class="setting-desc">点选立刻试听（湾湾小何已内置通用离线语音，不消耗额度）</div>
+          </div>
+          <div class="seg-group" id="settingVoiceStyle">
+            <button type="button" class="seg-opt" data-val="xiaohe">湾湾小何</button>
+            <button type="button" class="seg-opt" data-val="calendar">柔和日历</button>
+            <button type="button" class="seg-opt" data-val="messaging">清脆消息</button>
+            <button type="button" class="seg-opt" data-val="chimes">轻铃声</button>
+            <button type="button" class="seg-opt" data-val="mute">静音</button>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <div class="setting-name">上下班时间轴标注</div>
+            <div class="setting-desc">在 24H 时间轴左侧与全屏专注时钟清晰标注上下班边界</div>
+          </div>
+          <div class="setting-time-pair">
+            <input type="time" id="settingWorkStart" class="setting-time-input tabular-nums" value="08:30">
+            <span>至</span>
+            <input type="time" id="settingWorkEnd" class="setting-time-input tabular-nums" value="18:00">
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <div class="setting-name">午休吃饭保护时段</div>
+            <div class="setting-desc">时间轴叠加浅透明午休带，进行中任务顺延与待办顺推会自动跳过午休</div>
+          </div>
+          <div class="setting-time-pair">
+            <input type="time" id="settingLunchStart" class="setting-time-input tabular-nums" value="12:00">
+            <span>至</span>
+            <input type="time" id="settingLunchEnd" class="setting-time-input tabular-nums" value="14:00">
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <span class="modal-hint">全局呼出 / 收起：双击 Ctrl · 全屏时钟：F · 视图切换：T</span>
+        <div class="modal-foot-btns">
+          <button type="button" class="btn-quit-app" id="quitAppBtn">退出后台程序</button>
+          <button type="button" class="btn-save-settings" id="doneSettingsBtn">完成</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 任务完整编辑弹窗（标题 / 日期 / 起止时间 / 优先级 / 项目 / 备注） -->
+  <div class="modal-backdrop hidden" id="editTaskModal" role="dialog" aria-modal="true" aria-labelledby="editTaskModalTitle">
+    <form class="modal-card edit-task-card" id="editTaskForm">
+      <div class="modal-head">
+        <h3 class="modal-title" id="editTaskModalTitle">编辑任务详情</h3>
+        <button type="button" class="icon-btn-subtle" id="closeEditModalBtn" aria-label="关闭编辑">×</button>
+      </div>
+
+      <div class="modal-body edit-modal-body">
+        <div class="edit-field">
+          <label class="edit-label" for="editTitle">任务标题</label>
+          <input type="text" id="editTitle" class="edit-input" maxlength="200" required autocomplete="off">
+        </div>
+
+        <div class="edit-grid-2">
+          <div class="edit-field">
+            <label class="edit-label" for="editDate">排期日期</label>
+            <input type="date" id="editDate" class="edit-input tabular-nums" required>
+            <div class="edit-quick-chips" id="editDateChips">
+              <button type="button" class="edit-chip" data-day-offset="0">今天</button>
+              <button type="button" class="edit-chip" data-day-offset="1">明天</button>
+              <button type="button" class="edit-chip" data-day-offset="2">后天</button>
+            </div>
+          </div>
+          <div class="edit-field">
+            <label class="edit-label">起止时间</label>
+            <div class="setting-time-pair">
+              <input type="time" id="editStart" class="edit-input tabular-nums" required>
+              <span>至</span>
+              <input type="time" id="editEnd" class="edit-input tabular-nums" required>
+            </div>
+            <div class="edit-quick-chips" id="editTimeChips">
+              <button type="button" class="edit-chip" data-shift-min="30">顺延 +30m</button>
+              <button type="button" class="edit-chip" data-shift-min="60">顺延 +1h</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="edit-grid-2">
+          <div class="edit-field">
+            <label class="edit-label" for="editProject">项目 / 分类</label>
+            <input type="text" id="editProject" class="edit-input" list="editProjectList" maxlength="40" autocomplete="off">
+            <datalist id="editProjectList"></datalist>
+          </div>
+          <div class="edit-field">
+            <label class="edit-label">重要程度</label>
+            <div class="seg-group" id="editPriorityGroup">
+              <button type="button" class="seg-opt" data-val="urgent">紧急</button>
+              <button type="button" class="seg-opt" data-val="important">重要</button>
+              <button type="button" class="seg-opt" data-val="normal">日常</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="edit-field">
+          <label class="edit-label" for="editNote">备注说明</label>
+          <textarea id="editNote" class="edit-textarea" rows="3" maxlength="300" placeholder="补充关键上下文、交付标准或提醒要点..."></textarea>
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <button type="button" class="btn-quit-app" id="deleteEditTaskBtn">删除此任务</button>
+        <div class="modal-foot-btns">
+          <button type="button" class="btn-test-alert" id="cancelEditTaskBtn">取消</button>
+          <button type="submit" class="btn-save-settings">保存并同步知行</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <!-- 快捷键速查浮层（按 ? 弹出） -->
+  <div class="modal-backdrop hidden" id="shortcutsModal" role="dialog" aria-modal="true" aria-labelledby="shortcutsModalTitle">
+    <div class="modal-card shortcuts-card">
+      <div class="modal-head">
+        <h3 class="modal-title" id="shortcutsModalTitle">快捷键速查</h3>
+        <button type="button" class="icon-btn-subtle" id="closeShortcutsBtn" aria-label="关闭">×</button>
+      </div>
+      <div class="modal-body shortcuts-body">
+        <div class="shortcut-row"><span>全局呼出 / 收起面板</span><kbd>双击 Ctrl</kbd></div>
+        <div class="shortcut-row"><span>进入 / 退出系统全屏专注桌钟</span><kbd>F</kbd></div>
+        <div class="shortcut-row"><span>全屏桌钟切换「雷达 / 纯净桌钟」</span><kbd>Space</kbd></div>
+        <div class="shortcut-row"><span>切换「清单视图 / 24H 时间轴」</span><kbd>T</kbd></div>
+        <div class="shortcut-row"><span>前一天 / 后一天 / 回到今天</span><kbd>← / → / 0</kbd></div>
+        <div class="shortcut-row"><span>撤销上一步操作（完成 / 顺延 / 修改）</span><kbd>Ctrl + Z</kbd></div>
+        <div class="shortcut-row"><span>快速新建任务</span><kbd>N</kbd></div>
+        <div class="shortcut-row"><span>逐层关闭弹窗 / 退出全屏 / 隐藏窗口</span><kbd>Esc</kbd></div>
+        <div class="shortcut-row"><span>打开 / 关闭本速查表</span><kbd>?</kbd></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="store.js"></script>
+  <script src="timeline.js"></script>
+  <script src="views.js"></script>
+  <script src="immersive.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
